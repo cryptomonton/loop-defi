@@ -267,8 +267,8 @@
         <div class="ph">Simulador — bajar el precio de liquidación</div>
         <div class="psub">Pon el precio al que quieres que liquide cada token y mira cuánta deuda repagar, o cuánto colateral añadir, en cada posición. Son dos alternativas, no se suman.</div>
         <div class="simctl c3">
-          <label>BTC · liquidar en ($)<input id="c-btc" type="number" step="any" min="0" value="30000"><small id="c-lbtc"></small></label>
-          <label>ETH · liquidar en ($)<input id="c-eth" type="number" step="any" min="0" value="1000"><small id="c-leth"></small></label>
+          <label>BTC · liquidar en ($)<input id="c-btc" type="number" step="any" min="0" value="17000"><small id="c-lbtc"></small></label>
+          <label>ETH · liquidar en ($)<input id="c-eth" type="number" step="any" min="0" value="950"><small id="c-leth"></small></label>
           <label>HYPE · liquidar en ($)<input id="c-hype" type="number" step="any" min="0" value="35"><small id="c-lhype"></small></label>
         </div>
         <div class="simtbl"><table>
@@ -300,73 +300,72 @@
         </table></div>
         <p class="calc" id="r-note"></p>
       </div>
-      <p class="calc"><b>Cómo leerlo.</b> «Caída hasta liquidar» es cuánto tiene que bajar ese activo desde el precio actual. «Para llegar al HF objetivo» da dos formas de cubrir cada posición: repagar esa cantidad de USDC o añadir ese colateral. ETH y HYPE suelen moverse más que BTC, así que a distancias parecidas las de ETH y HYPE tienden a llegar antes. <b>Datos:</b> capturas del 8 dic a las 14:45, tras el repago de ~$446; la deuda no incluye los intereses posteriores y los precios son los de arriba (editables en Simulación). Verifica en la app antes de actuar.</p>
+      <p class="calc"><b>Cómo leerlo.</b> «Caída hasta liquidar» es cuánto tiene que bajar ese activo desde el precio actual. «Para llegar al HF objetivo» da dos formas de cubrir cada posición: repagar esa cantidad de USDC o añadir ese colateral. ETH y HYPE suelen moverse más que BTC, así que a distancias parecidas las de ETH y HYPE tienden a llegar antes. <b>Datos:</b> capturas del 16 dic a las 18:00, tras el repago de ~$500; la deuda no incluye los intereses posteriores y los precios son los de arriba (editables en Simulación). Verifica en la app antes de actuar.</p>
     </div>
 
     <!-- BTC -->
     <div class="panel panel-btc">
       <div class="stats">
-        <div class="stat"><div class="k">Precio BTC</div><div class="v btc">~$47.390</div></div>
+        <div class="stat"><div class="k">Precio BTC</div><div class="v btc">~$42.830</div></div>
         <div class="stat"><div class="k">Umbral Aave</div><div class="v">84,5%</div></div>
-        <div class="stat"><div class="k">Borrow USDt</div><div class="v">4,79%</div></div>
+        <div class="stat"><div class="k">Borrow USDt</div><div class="v">4,44%</div></div>
         <div class="stat"><div class="k">Renta colateral</div><div class="v">0%</div></div>
         <div class="stat"><div class="k">Posiciones</div><div class="v">1</div><div class="vsub" style="color:var(--danger)">2 liquidadas</div></div>
       </div>
       <div class="ph">BTC — Aave v4 (cbBTC/USDt) · Naranja</div>
-      <div class="psub"><b style="color:var(--danger)">Los dos loops cbBTC/USDC de Morpho (Rosa y Naranja) se liquidaron el 4-5 dic</b>, con BTC por debajo de ~$43.800. La posición de Aave también sufrió una liquidación parcial (0,181 → 0,087 cbBTC). Solo queda esa, a <b>2,45x</b>, más <b>0,074 cbBTC en spot</b> en Naranja (sin deuda) y con liquidación en <b>$33.215</b> (−29,9%). Revisa en Morpho → «Collateral» si queda cbBTC sobrante de las liquidaciones para retirarlo.</div>
+      <div class="psub">Los dos loops cbBTC/USDC de Morpho se liquidaron el 4-5 dic. Los <b>0,074 cbBTC</b> que quedaron en spot se han depositado en Aave Naranja: ahora 0,16196 cbBTC con 2.430 USDt de deuda, a solo <b>1,54x</b> y con liquidación en <b>$17.756</b> (−58,5%). Es la posición más segura del libro.</div>
       <div class="simtbl" style="margin-top:0"><table>
         <thead><tr><th>Posición</th><th>x actual</th><th>HF</th><th>Liquidación</th><th>Carry neto/año</th></tr></thead>
         <tbody>
-          <tr><td><b style="color:var(--naranja)">Naranja</b> · Aave v4</td><td>~2,45x</td><td class="wn">1,43</td><td>BTC $33.215 (−29,9%)</td><td class="neg">−7,0%</td></tr>
-          <tr><td><b style="color:var(--naranja)">Naranja</b> · spot</td><td>1x</td><td class="pos">—</td><td>0,074 cbBTC sin deuda</td><td>0%</td></tr>
+          <tr><td><b style="color:var(--naranja)">Naranja</b> · Aave v4</td><td>~1,54x</td><td class="pos">2,41</td><td>BTC $17.756 (−58,5%)</td><td class="neg">−2,4%</td></tr>
           <tr><td><b style="color:var(--rosa)">Rosa</b> · Morpho</td><td colspan="4" class="neg">Liquidada (4-5 dic)</td></tr>
           <tr><td><b style="color:var(--naranja)">Naranja</b> · Morpho</td><td colspan="4" class="neg">Liquidada (4-5 dic)</td></tr>
         </tbody>
       </table></div>
-      <p class="calc"><b>Instantánea (8 dic 2026, 14:00).</b> Aave v4 (<b style="color:var(--naranja)">naranja</b>, Bluechip): 0,08655 cbBTC ($4.102) · deuda 2.429 <b>USDt</b> · ~2,45x · HF 1,426 · liq. $33.214,65 · borrow 4,79%, umbral 84,5%. Antes de las liquidaciones: Morpho naranja 0,3635 cbBTC / 13.694 USDC y rosa 0,2697 cbBTC / ~10.146 USDC; penalización estimada ~$1.045 (4,38%).</p>
+      <p class="calc"><b>Instantánea (16 dic 2026, 18:00).</b> Aave v4 (<b style="color:var(--naranja)">naranja</b>, Bluechip): 0,16196 cbBTC ($6.937) · deuda 2.430,09 <b>USDt</b> · ~1,54x · HF 2,412 · liq. $17.756,37 · borrow 4,44%, umbral 84,5%. Incluye los 0,0754 cbBTC añadidos (antes spot). Antes de las liquidaciones: Morpho naranja 0,3635 cbBTC / 13.694 USDC y rosa 0,2697 cbBTC / ~10.146 USDC; penalización estimada ~$1.045 (4,38%).</p>
     </div>
 
     <!-- ETH · wstETH -->
     <div class="panel panel-eth">
       <div class="stats">
-        <div class="stat"><div class="k">Precio ETH</div><div class="v eth">~$1.447</div></div>
-        <div class="stat"><div class="k">Precio wstETH</div><div class="v eth">~$1.808</div></div>
-        <div class="stat"><div class="k">Borrow USDC</div><div class="v">3,20-3,61%</div></div>
-        <div class="stat"><div class="k">Renta colateral</div><div class="v eth">~3% / 1,39%</div></div>
+        <div class="stat"><div class="k">Precio ETH</div><div class="v eth">~$1.311</div></div>
+        <div class="stat"><div class="k">Precio wstETH</div><div class="v eth">~$1.638</div></div>
+        <div class="stat"><div class="k">Borrow USDC</div><div class="v">3,44-3,77%</div></div>
+        <div class="stat"><div class="k">Renta colateral</div><div class="v eth">~3% / 1,43%</div></div>
         <div class="stat"><div class="k">Utilización Morpho</div><div class="v">~90%</div><div class="vsub" style="color:var(--warn)">riesgo de subida</div></div>
       </div>
       <div class="ph">ETH — Morpho Blue (wstETH/USDC) y Aave v4 (ETH/USDC)</div>
-      <div class="psub"><b style="color:var(--safe)">Repago del 8 dic (~$446 USDC) hecho:</b> Aave Rosa $216, wstETH Naranja $130 y wstETH Rosa $100. Las tres liquidan ahora igualadas en <b>ETH ~$1.092</b>, un <b>−24,5%</b> desde ~$1.447, con apalancamiento 2,73-2,85x. Los wstETH siguen con carry positivo (+1,9%); Aave ETH −1,75%. Ojo: utilización del mercado wstETH de Morpho en el 90%.</div>
+      <div class="psub"><b style="color:var(--safe)">Repago del 16 dic (~$500 USDC) hecho:</b> wstETH Naranja ~$213, Aave Rosa ~$166 y wstETH Rosa ~$121. Las tres liquidan igualadas en <b>ETH ~$1.036-1.041</b>. Pero ETH ha bajado a ~$1.311, así que el margen sigue en <b style="color:var(--warn)">~−21%</b> y el apalancamiento ha subido a ~3-3,2x. Es lo más cercano a liquidar.</div>
       <div class="simtbl" style="margin-top:0"><table>
         <thead><tr><th>Posición</th><th>x actual</th><th>HF</th><th>Liquidación</th><th>Carry neto/año</th></tr></thead>
         <tbody>
-          <tr><td><b style="color:var(--rosa)">Rosa</b> · Morpho (wstETH)</td><td>~2,85x</td><td class="wn">1,32</td><td>wstETH $1.364 · ETH ~$1.092 (−24,5%)</td><td class="pos">+1,9%</td></tr>
-          <tr><td><b style="color:var(--naranja)">Naranja</b> · Morpho (wstETH)</td><td>~2,85x</td><td class="wn">1,32</td><td>wstETH $1.365 · ETH ~$1.093 (−24,5%)</td><td class="pos">+1,9%</td></tr>
-          <tr><td><b style="color:var(--rosa)">Rosa</b> · Aave v4 (ETH)</td><td>~2,73x</td><td class="wn">1,33</td><td>ETH $1.091,60 (−24,6%)</td><td class="neg">−1,75%</td></tr>
+          <tr><td><b style="color:var(--naranja)">Naranja</b> · Morpho (wstETH)</td><td>~3,19x</td><td class="wn">1,26</td><td>ETH ~$1.041 (−20,6%)</td><td class="pos">+1,8%</td></tr>
+          <tr><td><b style="color:var(--rosa)">Rosa</b> · Aave v4 (ETH)</td><td>~2,99x</td><td class="wn">1,26</td><td>ETH $1.038,90 (−20,8%)</td><td class="neg">−3,2%</td></tr>
+          <tr><td><b style="color:var(--rosa)">Rosa</b> · Morpho (wstETH)</td><td>~3,14x</td><td class="wn">1,27</td><td>ETH ~$1.036 (−21,0%)</td><td class="pos">+2,1%</td></tr>
         </tbody>
       </table></div>
-      <p class="calc"><b>Instantánea (8 dic 2026, 14:45).</b> wstETH/USDC en Morpho: <b style="color:var(--naranja)">naranja</b> 3,9572 wstETH ($7.153) · deuda 4.644,60 USDC · ~2,85x · HF 1,319 · <b style="color:var(--rosa)">rosa</b> 2,2655 wstETH ($4.095) · deuda 2.657,73 USDC · ~2,85x · HF 1,319. Aave v4 (<b style="color:var(--rosa)">rosa</b>, Main): 4,0088 ETH ($5.801) · deuda 3.676,92 USDC · ~2,73x · HF 1,325 · liq. $1.091,60. Relación wstETH/ETH: ~1,249. Carry wstETH = L×3% − (L−1)×3,6%.</p>
+      <p class="calc"><b>Instantánea (16 dic 2026, 18:00).</b> wstETH/USDC en Morpho: <b style="color:var(--naranja)">naranja</b> 3,9572 wstETH ($6.481) · deuda 4.448,17 USDC · ~3,19x · HF 1,260 · borrow 3,56% · <b style="color:var(--rosa)">rosa</b> 2,2655 wstETH ($3.710) · deuda 2.528,37 USDC · ~3,14x · HF 1,266 · borrow 3,44%. Aave v4 (<b style="color:var(--rosa)">rosa</b>, Main): 4,0113 ETH ($5.260) · deuda 3.500,54 USDC · ~2,99x · HF 1,262 · liq. $1.038,90 · borrow 3,77%. Relación wstETH/ETH: ~1,249.</p>
     </div>
 
     <!-- HYPE · WHYPE -->
     <div class="panel panel-khype">
       <div class="stats">
-        <div class="stat"><div class="k">Precio HYPE</div><div class="v khype">~$59,18</div></div>
+        <div class="stat"><div class="k">Precio HYPE</div><div class="v khype">~$61,95</div></div>
         <div class="stat"><div class="k">LLTV</div><div class="v">86%</div></div>
-        <div class="stat"><div class="k">Borrow USDC</div><div class="v">6,22%</div><div class="vsub" style="color:var(--safe)">era 14,55%</div></div>
+        <div class="stat"><div class="k">Borrow USDC</div><div class="v">7,90%</div><div class="vsub">era 6,22%</div></div>
         <div class="stat"><div class="k">Renta colateral</div><div class="v">0%</div></div>
         <div class="stat"><div class="k">Utilización</div><div class="v">~90%</div></div>
       </div>
       <div class="ph">HYPE — Morpho Blue (WHYPE/USDC) · rosa y naranja</div>
-      <div class="psub">Largo apalancado sobre HYPE. WHYPE no renta y pagas el borrow en USDC. HYPE ha aguantado mejor que BTC y ETH: Naranja liquida a <b>$42,48</b> (−28,2%) y Rosa a <b>$35,30</b> (−40,3%). El borrow ha bajado de 14,55% a <b>6,22%</b>, pero sigue siendo el más caro del libro.</div>
+      <div class="psub">Largo apalancado sobre HYPE. WHYPE no renta y pagas el borrow en USDC. HYPE ha subido a ~$61,95 y es lo que mejor aguanta: Naranja liquida a <b>$42,46</b> (−31,5%) y Rosa a <b>$35,28</b> (−43,1%). El borrow ha vuelto a subir a <b>7,90%</b>: es el loop más caro.</div>
       <div class="simtbl" style="margin-top:0"><table>
         <thead><tr><th>Posición</th><th>x actual</th><th>HF</th><th>Liquidación</th><th>Carry neto/año</th></tr></thead>
         <tbody>
-          <tr><td><b style="color:var(--naranja)">Naranja</b> · Morpho</td><td>~2,60x</td><td class="wn">1,40</td><td>HYPE $42,48 (−28,2%)</td><td class="neg">−10,0%</td></tr>
-          <tr><td><b style="color:var(--rosa)">Rosa</b> · Morpho</td><td>~2,05x</td><td class="pos">1,68</td><td>HYPE $35,30 (−40,3%)</td><td class="neg">−6,5%</td></tr>
+          <tr><td><b style="color:var(--naranja)">Naranja</b> · Morpho</td><td>~2,45x</td><td class="wn">1,46</td><td>HYPE $42,46 (−31,5%)</td><td class="neg">−11,5%</td></tr>
+          <tr><td><b style="color:var(--rosa)">Rosa</b> · Morpho</td><td>~1,97x</td><td class="pos">1,76</td><td>HYPE $35,28 (−43,1%)</td><td class="neg">−7,7%</td></tr>
         </tbody>
       </table></div>
-      <p class="calc"><b>Instantánea (8 dic 2026, 14:45).</b> <b style="color:var(--rosa)">rosa</b>: 79,92 WHYPE ($4.730) · deuda 2.425,97 USDC · ~2,04x · HF 1,675. <b style="color:var(--naranja)">naranja</b>: 73 WHYPE ($4.320) · deuda 2.666,70 USDC · ~2,61x · HF 1,399. Borrow 6,22% con utilización ~90%.</p>
+      <p class="calc"><b>Instantánea (16 dic 2026, 18:00).</b> <b style="color:var(--rosa)">rosa</b>: 79,92 WHYPE ($4.951) · deuda 2.431,82 USDC · ~1,97x · HF 1,756. <b style="color:var(--naranja)">naranja</b>: 73 WHYPE ($4.522) · deuda 2.673,16 USDC · ~2,45x · HF 1,459. Borrow 7,90% con utilización ~90%.</p>
     </div>
 
     <!-- Simulación -->
@@ -374,9 +373,9 @@
       <div class="ph">Simulación — BTC + ETH + HYPE juntos</div>
       <div class="psub">Las 6 posiciones de Rosa y Naranja agrupadas en tres apuestas. Mueve los precios por separado o todos a la vez y mira el capital, el beneficio y cuándo liquida cada loop.</div>
       <div class="simctl">
-        <label>Precio BTC ($)<input id="s-pbtc" type="number" step="any" min="0" value="47393"></label>
-        <label>Precio ETH ($)<input id="s-peth" type="number" step="any" min="0" value="1447"></label>
-        <label>Precio HYPE ($)<input id="s-phype" type="number" step="any" min="0" value="59.18"></label>
+        <label>Precio BTC ($)<input id="s-pbtc" type="number" step="any" min="0" value="42831"></label>
+        <label>Precio ETH ($)<input id="s-peth" type="number" step="any" min="0" value="1311"></label>
+        <label>Precio HYPE ($)<input id="s-phype" type="number" step="any" min="0" value="61.95"></label>
         <label>Meses hasta el cierre<input id="s-months" type="number" step="any" min="0" value="6"></label>
       </div>
       <div class="simrefresh"><button id="s-refresh" type="button">↻ Actualizar precios</button><span id="s-rstat">cargando precios…</span></div>
@@ -416,16 +415,16 @@
 
   </div>
 
-  <p class="snap">Instantánea de posiciones · capturas del 8 dic 2026, 14:45, tras el repago de ~$446 en ETH · cbBTC de Morpho liquidado el 4-5 dic</p>
+  <p class="snap">Instantánea de posiciones · capturas del 16 dic 2026, 18:00, tras el repago de ~$500 en ETH · cbBTC de Morpho liquidado el 4-5 dic</p>
   <div class="wallets">
     <div class="wcard">
       <div class="wtop"><span style="width:11px;height:11px;border-radius:50%;background:var(--rosa)"></span>
         <span class="name">Rosa</span>
         <span class="pill" style="background:rgba(255,111,166,.16);color:var(--rosa)">Morpho + Aave</span></div>
       <div class="wrow head"><span>posición</span><span class="lv">apal.</span><span class="hf">HF</span><span class="lq">liquidación</span></div>
-      <div class="wrow"><span class="mk">ETH/USDC <small>Aave v4</small></span><span class="lv">~2,73x</span><span class="hf" style="color:var(--warn)">1,33</span><span class="lq">ETH $1.092 · <b>−24,6%</b></span></div>
-      <div class="wrow"><span class="mk">wstETH/USDC <small>Morpho</small></span><span class="lv">~2,85x</span><span class="hf" style="color:var(--warn)">1,32</span><span class="lq">ETH ~$1.092 · <b>−24,5%</b></span></div>
-      <div class="wrow"><span class="mk">WHYPE/USDC <small>Morpho</small></span><span class="lv">~2,05x</span><span class="hf" style="color:var(--safe)">1,68</span><span class="lq">HYPE $35,30 · <b>−40,3%</b></span></div>
+      <div class="wrow"><span class="mk">ETH/USDC <small>Aave v4</small></span><span class="lv">~2,99x</span><span class="hf" style="color:var(--warn)">1,26</span><span class="lq">ETH $1.039 · <b>−20,8%</b></span></div>
+      <div class="wrow"><span class="mk">wstETH/USDC <small>Morpho</small></span><span class="lv">~3,14x</span><span class="hf" style="color:var(--warn)">1,27</span><span class="lq">ETH ~$1.036 · <b>−21,0%</b></span></div>
+      <div class="wrow"><span class="mk">WHYPE/USDC <small>Morpho</small></span><span class="lv">~1,97x</span><span class="hf" style="color:var(--safe)">1,76</span><span class="lq">HYPE $35,28 · <b>−43,1%</b></span></div>
       <div class="wrow"><span class="mk">cbBTC/USDC <small>Morpho</small></span><span class="lv">—</span><span class="hf" style="color:var(--danger)">—</span><span class="lq" style="color:var(--danger)">liquidada 4-5 dic</span></div>
     </div>
     <div class="wcard">
@@ -433,27 +432,26 @@
         <span class="name">Naranja</span>
         <span class="pill" style="background:rgba(246,151,62,.16);color:var(--naranja)">Morpho + Aave</span></div>
       <div class="wrow head"><span>posición</span><span class="lv">apal.</span><span class="hf">HF</span><span class="lq">liquidación</span></div>
-      <div class="wrow"><span class="mk">wstETH/USDC <small>Morpho</small></span><span class="lv">~2,85x</span><span class="hf" style="color:var(--warn)">1,32</span><span class="lq">ETH ~$1.093 · <b>−24,5%</b></span></div>
-      <div class="wrow"><span class="mk">WHYPE/USDC <small>Morpho</small></span><span class="lv">~2,61x</span><span class="hf" style="color:var(--warn)">1,40</span><span class="lq">HYPE $42,48 · <b>−28,2%</b></span></div>
-      <div class="wrow"><span class="mk">cbBTC/USDt <small>Aave v4</small></span><span class="lv">~2,45x</span><span class="hf" style="color:var(--warn)">1,43</span><span class="lq">BTC $33.215 · <b>−29,9%</b></span></div>
+      <div class="wrow"><span class="mk">wstETH/USDC <small>Morpho</small></span><span class="lv">~3,19x</span><span class="hf" style="color:var(--warn)">1,26</span><span class="lq">ETH ~$1.041 · <b>−20,6%</b></span></div>
+      <div class="wrow"><span class="mk">WHYPE/USDC <small>Morpho</small></span><span class="lv">~2,45x</span><span class="hf" style="color:var(--warn)">1,46</span><span class="lq">HYPE $42,46 · <b>−31,5%</b></span></div>
+      <div class="wrow"><span class="mk">cbBTC/USDt <small>Aave v4</small></span><span class="lv">~1,54x</span><span class="hf" style="color:var(--safe)">2,41</span><span class="lq">BTC $17.756 · <b>−58,5%</b></span></div>
       <div class="wrow"><span class="mk">cbBTC/USDC <small>Morpho</small></span><span class="lv">—</span><span class="hf" style="color:var(--danger)">—</span><span class="lq" style="color:var(--danger)">liquidada 4-5 dic</span></div>
-      <div class="wrow"><span class="mk">cbBTC <small>spot</small></span><span class="lv">1x</span><span class="hf" style="color:var(--safe)">—</span><span class="lq">0,074 cbBTC · sin deuda</span></div>
     </div>
   </div>
 
   <div class="grid2">
     <div class="pcard warn">
-      <h3>✗ cbBTC liquidado en Morpho</h3>
-      <p>La caída de BTC por debajo de ~$43.800 liquidó los loops cbBTC/USDC de Rosa y Naranja (deuda ~$23.840; penalización ~$1.045). En Aave, la de Naranja se liquidó en parte y quedó en 0,087 cbBTC. Puede quedar <b>cbBTC sobrante</b> en Morpho (~0,065 estimado): míralo en «Collateral» y retíralo.</p>
+      <h3>⚠ ETH sigue siendo lo más cercano</h3>
+      <p>Tras el repago de ~$500 del 16 dic, las tres de ETH liquidan igualadas en <b>~$1.036-1.041</b>, pero con ETH en ~$1.311 el margen es solo <b>~−21%</b> y el apalancamiento ~3-3,2x. Para llevarlas a $950 harían falta ~$880 USDC más.</p>
     </div>
     <div class="pcard good">
-      <h3>✓ ETH igualado en ~$1.092</h3>
-      <p>Con el repago de ~$446 del 8 dic, las tres de ETH liquidan en <b>~$1.092</b> (−24,5%) con 2,73-2,85x. Deuda total <b>$18.501</b> y capital neto ~<b>$11.700</b> (+0,074 cbBTC spot en Naranja, ~$3.500). ETH sigue siendo lo más cercano; para llevarlo a $1.000 harían falta ~$970 USDC más. WHYPE ha bajado su borrow a 6,22%.</p>
+      <h3>✓ BTC y HYPE con margen</h3>
+      <p>Aave Naranja tiene ahora 0,162 cbBTC (los 0,074 de spot añadidos) a 1,54x, con liquidación en $17.756 (−58,5%). WHYPE a −31,5% y −43,1%, aunque su borrow ha subido a 7,90%. Deuda total <b>$18.012</b> y capital neto ~<b>$13.850</b>.</p>
     </div>
   </div>
 
   <footer>
-    <b style="color:var(--text)">Instantánea 8 dic 2026, 14:45 (tras repago de ~$446).</b> <b style="color:var(--rosa)">Rosa</b>: Aave ETH ~2,73x HF 1,325 (liq. $1.091,60) · wstETH ~2,85x HF 1,319 (liq. ETH ~$1.092) · WHYPE ~2,05x HF 1,683 (liq. $35,30) · cbBTC Morpho liquidada. <b style="color:var(--naranja)">Naranja</b>: wstETH ~2,85x HF 1,319 (liq. ETH ~$1.093) · WHYPE ~2,61x HF 1,399 (liq. $42,48) · Aave cbBTC ~2,45x HF 1,426 (liq. $33.214,65, deuda en USDt) · cbBTC Morpho liquidada · 0,074 cbBTC spot. · Borrow: Morpho 3,60-3,61% (wstETH) · 6,22% (WHYPE) · Aave 3,20% (ETH) · 4,79% (cbBTC/USDt). · Precios (8 dic, aprox.): BTC ~$47.390 · ETH ~$1.447 · wstETH ~$1.808 · HYPE ~$59,18. · No es asesoramiento financiero. Verifica en la app.
+    <b style="color:var(--text)">Instantánea 16 dic 2026, 18:00 (tras repago de ~$500 en ETH).</b> <b style="color:var(--rosa)">Rosa</b>: Aave ETH ~2,99x HF 1,262 (liq. $1.038,90) · wstETH ~3,14x HF 1,266 (liq. ETH ~$1.036) · WHYPE ~1,97x HF 1,756 (liq. $35,28) · cbBTC Morpho liquidada. <b style="color:var(--naranja)">Naranja</b>: wstETH ~3,19x HF 1,260 (liq. ETH ~$1.041) · WHYPE ~2,45x HF 1,459 (liq. $42,46) · Aave cbBTC ~1,54x HF 2,412 (liq. $17.756,37, deuda en USDt) · cbBTC Morpho liquidada. · Borrow: Morpho 3,44-3,56% (wstETH) · 7,90% (WHYPE) · Aave 3,77% (ETH) · 4,44% (cbBTC/USDt). · Precios (16 dic, aprox.): BTC ~$42.830 · ETH ~$1.311 · wstETH ~$1.638 · HYPE ~$61,95. · No es asesoramiento financiero. Verifica en la app.
   </footer>
 
 </div>
@@ -472,14 +470,14 @@
   var hft=function(h){return h<1?'liquidado':fm(h,2)};
   var A=[{k:'btc',n:'BTC',p:'s-pbtc',s:'s-sb',l:'s-lb',d:0,t:4},{k:'eth',n:'ETH',p:'s-peth',s:'s-se',l:'s-le',d:0,t:3},{k:'hype',n:'HYPE',p:'s-phype',s:'s-sh',l:'s-lh',d:2,t:1}];
   var L=[
-    {a:'btc',n:'cbBTC Aave · Naranja',w:'naranja',pr:'Aave v4',c:'cbBTC',cd:4,u:0.08655,d:2429.07,l:0.845,b:0.0479,y:0,pen:0.05,k:1,ap:1},
-    {a:'eth',n:'wstETH · Rosa',w:'rosa',pr:'Morpho',c:'wstETH',cd:3,u:2.2655,d:2657.73,l:0.86,b:0.0361,y:0.03,pen:0.0438,k:1.249,ap0:'1,6074 wstETH'},
-    {a:'eth',n:'wstETH · Naranja',w:'naranja',pr:'Morpho',c:'wstETH',cd:3,u:3.9572,d:4644.60,l:0.86,b:0.0360,y:0.03,pen:0.0438,k:1.249,ap0:'3,1674 wstETH'},
-    {a:'eth',n:'WETH Aave · Rosa',w:'rosa',pr:'Aave v4',c:'ETH',cd:3,u:4.0088,d:3676.92,l:0.84,b:0.0320,y:0.0139,pen:0.05,k:1},
-    {a:'hype',n:'WHYPE · Rosa',w:'rosa',pr:'Morpho',c:'WHYPE',cd:1,u:79.92,d:2425.97,l:0.86,b:0.0622,y:0,pen:0.0438,k:1,ap0:'64 WHYPE'},
-    {a:'hype',n:'WHYPE · Naranja',w:'naranja',pr:'Morpho',c:'WHYPE',cd:1,u:73,d:2666.70,l:0.86,b:0.0622,y:0,pen:0.0438,k:1,ap0:'73 WHYPE'}
+    {a:'btc',n:'cbBTC Aave · Naranja',w:'naranja',pr:'Aave v4',c:'cbBTC',cd:4,u:0.16196,d:2430.09,l:0.845,b:0.0444,y:0,pen:0.05,k:1,ap:1},
+    {a:'eth',n:'wstETH · Rosa',w:'rosa',pr:'Morpho',c:'wstETH',cd:3,u:2.2655,d:2528.37,l:0.86,b:0.0344,y:0.03,pen:0.0438,k:1.249,ap0:'1,6074 wstETH'},
+    {a:'eth',n:'wstETH · Naranja',w:'naranja',pr:'Morpho',c:'wstETH',cd:3,u:3.9572,d:4448.17,l:0.86,b:0.0356,y:0.03,pen:0.0438,k:1.249,ap0:'3,1674 wstETH'},
+    {a:'eth',n:'WETH Aave · Rosa',w:'rosa',pr:'Aave v4',c:'ETH',cd:3,u:4.0113,d:3500.54,l:0.84,b:0.0377,y:0.0143,pen:0.05,k:1},
+    {a:'hype',n:'WHYPE · Rosa',w:'rosa',pr:'Morpho',c:'WHYPE',cd:1,u:79.92,d:2431.82,l:0.86,b:0.0790,y:0,pen:0.0438,k:1,ap0:'64 WHYPE'},
+    {a:'hype',n:'WHYPE · Naranja',w:'naranja',pr:'Morpho',c:'WHYPE',cd:1,u:73,d:2673.16,l:0.86,b:0.0790,y:0,pen:0.0438,k:1,ap0:'73 WHYPE'}
   ];
-  var SP=[{a:'btc',n:'cbBTC spot \u00b7 Naranja',u:0.074}];
+  var SP=[];
   function spu(k){return SP.filter(function(x){return x.a===k}).reduce(function(t,x){return t+x.u},0)}
   function lc(lp,px,s,m){
     var v0=lp.u*lp.k*px,v1=v0*(1+s/100),hf1=v1*lp.l/lp.d,liq=hf1<1;
@@ -683,7 +681,7 @@
   function refresh(auto){
     var bs=[$('s-refresh'),$('g-refresh')].filter(Boolean);bs.forEach(function(b){b.disabled=true});setStat('Actualizando\u2026');
     return getPrices().then(function(x){setPrices(x.p,x.src)})
-      .catch(function(e){setStat((auto?'Sin precios en vivo; se usan los de la captura del 8 dic. ':'No se pudo cargar el precio. ')+'('+e.message+') Puedes editarlos en Simulaci\u00f3n.')})
+      .catch(function(e){setStat((auto?'Sin precios en vivo; se usan los de la captura del 16 dic. ':'No se pudo cargar el precio. ')+'('+e.message+') Puedes editarlos en Simulaci\u00f3n.')})
       .then(function(){bs.forEach(function(b){b.disabled=false})});
   }
   $('s-refresh').addEventListener('click',function(){refresh(false)});
